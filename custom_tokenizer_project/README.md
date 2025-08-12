@@ -1,6 +1,6 @@
 # 🚀 Cool Tokenizer
 
-A modern, production-ready BPE (Byte Pair Encoding) tokenizer implementation in JavaScript with CLI and REST API support. Built with ES6 modules, featuring comprehensive testing and cross-platform compatibility.
+Cool Tokenizer – A fast, customizable BPE tokenizer with CLI & REST API for NLP and machine learning projects. Featuring comprehensive testing and cross-platform compatibility.
 
 ## ✨ Features
 

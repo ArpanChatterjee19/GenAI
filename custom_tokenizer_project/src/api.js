@@ -48,6 +48,14 @@ function createApiRouter(dataDir = null) {
     });
   });
 
+  router.get('/', (req, res) => {
+    res.send(`<h1>Cool Tokenizer API</h1>
+    <p>A fast, customizable BPE tokenizer with CLI & REST API for NLP and machine learning projects.</p>
+    <p><a href="/docs">View API Documentation</a></p>
+    <p><a href="https://www.postman.com/arpan-dev-19/workspace/cool-tokenizer/collection/36193219-b1efdf05-4dff-4aaa-b6d5-3f1bebddd316?action=share&source=copy-link&creator=36193219">Postman Collection</a></p>
+    <p>Status: <a href="/health">Health Check</a></p>`);
+  });
+
   // Stats
   router.get('/stats', (req, res) => {
     if (!isLoaded) {
