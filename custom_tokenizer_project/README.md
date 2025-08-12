@@ -31,6 +31,7 @@ cool-tokenizer/
 │   └── merges.txt        # Generated BPE merges (after training)
 ├── cool-tokenizer.js     # CLI wrapper script
 ├── cool-tokenizer.cmd    # Windows batch file
+├── server.js             # API server
 ├── package.json
 └── README.md
 ```
@@ -107,11 +108,11 @@ curl -X POST http://localhost:3000/train-file \
 
 **Example Training Output:**
 ```bash
-$ cool-tokenizer train corpus.txt 1000 2
+$ cool-tokenizer train corpus.txt 10000 1
 🚀 Training BPE tokenizer...
 📖 Corpus: corpus.txt
-🔢 Max merges: 1000
-📊 Min frequency: 2
+🔢 Max merges: 10000
+📊 Min frequency: 1
 📁 Data directory: /path/to/project/data
 
 📊 Initializing special tokens...
@@ -322,7 +323,7 @@ curl -X POST http://localhost:3000/encode \
 
 | Command | Description | Example |
 |---------|-------------|---------|
-| `train [corpus] [maxMerges] [minFreq] [vocab] [merges]` | Train tokenizer | `cool-tokenizer train corpus.txt 5000 2` |
+| `train [corpus] [maxMerges] [minFreq]` | Train tokenizer | `cool-tokenizer train corpus.txt 5000 2` |
 | `encode [vocab] [merges] "text"` | Encode text to IDs | `cool-tokenizer encode "hello world"` |
 | `decode [vocab] [merges] "[ids]"` | Decode IDs to text | `cool-tokenizer decode "[1,2,3]"` |
 | `test [vocab] [merges] [texts...]` | Roundtrip testing | `cool-tokenizer test "text1" "text2"` |
@@ -506,4 +507,4 @@ DEBUG=1 npm run api
 
 ---
 
-*Built with ❤️ by Arpan Chatterjee*
+*Built with ❤️ by Arpan Chatterjee as a part of the Chai Aur Code GenAI with JS cohort*

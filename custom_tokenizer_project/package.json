@@ -16,6 +16,8 @@
     "stats": "node cool-tokenizer.js stats",
     "api": "node src/api.js",
     "dev": "node --watch src/api.js",
+    "start": "node server.js",
+    "dev-server": "node --watch server.js",
     "test-roundtrip": "node -e \"import('./src/tokenizer.js').then(async ({BPETokenizer})=>{const t=new BPETokenizer();await t.trainFromFile('corpus.txt',500,2);await t.save();const text='hello world';const ids=t.encode(text,{BOS:true,EOS:true});console.log('Original:',text);console.log('Encoded:',ids);console.log('Decoded:',t.decode(ids));const result=t.roundtrip(text);console.log('Roundtrip success:',result.success);})\"",
     "setup": "mkdir -p data && echo 'Run npm run train with your corpus.txt in the data/ directory' > data/README.md",
     "make-executable": "chmod +x cool-tokenizer.js && chmod +x src/cli.js",
