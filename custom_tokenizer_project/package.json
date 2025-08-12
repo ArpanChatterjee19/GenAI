@@ -1,0 +1,62 @@
+{
+  "name": "cool-tokenizer",
+  "version": "1.0.0",
+  "description": "A simple BPE-style tokenizer in JS with CLI and API",
+  "main": "src/tokenizer.js",
+  "type": "module",
+  "bin": {
+    "cool-tokenizer": "./src/cli.js",
+    "tokenizer": "./cool-tokenizer.js"
+  },
+  "scripts": {
+    "train": "node cool-tokenizer.js train",
+    "encode": "node cool-tokenizer.js encode",
+    "decode": "node cool-tokenizer.js decode",
+    "test": "node cool-tokenizer.js test",
+    "stats": "node cool-tokenizer.js stats",
+    "api": "node src/api.js",
+    "dev": "node --watch src/api.js",
+    "test-roundtrip": "node -e \"import('./src/tokenizer.js').then(async ({BPETokenizer})=>{const t=new BPETokenizer();await t.trainFromFile('corpus.txt',500,2);await t.save();const text='hello world';const ids=t.encode(text,{BOS:true,EOS:true});console.log('Original:',text);console.log('Encoded:',ids);console.log('Decoded:',t.decode(ids));const result=t.roundtrip(text);console.log('Roundtrip success:',result.success);})\"",
+    "setup": "mkdir -p data && echo 'Run npm run train with your corpus.txt in the data/ directory' > data/README.md",
+    "make-executable": "chmod +x cool-tokenizer.js && chmod +x src/cli.js",
+    "postinstall": "node -e \"const fs=require('fs');const path=require('path');if(process.platform!=='win32'){try{fs.chmodSync('./cool-tokenizer.js',0o755);fs.chmodSync('./src/cli.js',0o755);}catch(e){}}\""
+  },
+  "files": [
+    "src/",
+    "data/",
+    "cool-tokenizer.js",
+    "cool-tokenizer.cmd",
+    "README.md"
+  ],
+  "dependencies": {
+    "express": "^4.18.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "keywords": [
+    "tokenizer",
+    "bpe",
+    "nlp",
+    "javascript",
+    "machine-learning",
+    "text-processing",
+    "api",
+    "cli",
+    "byte-pair-encoding"
+  ],
+  "author": "Arpan Chatterjee",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/cool-tokenizer.git"
+  },
+  "homepage": "https://github.com/yourusername/cool-tokenizer#readme",
+  "bugs": {
+    "url": "https://github.com/yourusername/cool-tokenizer/issues"
+  }
+}
